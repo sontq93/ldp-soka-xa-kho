@@ -16,6 +16,25 @@ html{scroll-behavior:smooth}
 body{font-family:'Be Vietnam Pro',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#f3efe7;color:#16232e;font-size:16px;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto;background:#fffdf8;min-height:100vh;padding-bottom:92px;box-shadow:0 0 30px rgba(30,50,35,.08)}
 img{max-width:100%;height:auto;display:block}
+/* HIEU UNG GIU CHAN + FOCUS THONG TIN QUAN TRONG */
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(215,38,61,.45)}70%{box-shadow:0 0 0 16px rgba(215,38,61,0)}100%{box-shadow:0 0 0 0 rgba(215,38,61,0)}}
+.cta{animation:ctaPulse 1.8s ease-out infinite}
+.sticky a.go2{animation:ctaPulse 1.8s ease-out infinite}
+@keyframes saveWiggle{0%,100%{transform:rotate(0)}5%{transform:rotate(-3deg) scale(1.06)}10%{transform:rotate(3deg) scale(1.06)}15%{transform:rotate(0)}}
+.save{display:inline-block;animation:saveWiggle 2.6s ease-in-out infinite}
+@keyframes priceGlow{0%,100%{text-shadow:0 0 0 rgba(215,38,61,0)}50%{text-shadow:0 0 16px rgba(215,38,61,.45)}}
+.price .new{animation:priceGlow 2.2s ease-in-out infinite}
+@keyframes selGlow{0%,100%{box-shadow:0 6px 18px rgba(18,103,158,.14)}50%{box-shadow:0 6px 26px rgba(18,103,158,.38)}}
+.combo.sel{animation:selGlow 2s ease-in-out infinite}
+.combo{transition:transform .18s ease,border-color .18s ease}
+.combo:active{transform:scale(.985)}
+.vcard,.pcard,.rcard{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.vcard:hover,.pcard:hover,.rcard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,60,86,.16)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+@keyframes starTwinkle{0%,100%{opacity:1}50%{opacity:.55}}
+.stars{animation:starTwinkle 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cta,.sticky a.go2,.save,.price .new,.combo.sel,.stars{animation:none}.rv{opacity:1;transform:none;transition:none}}
 .topbar{background:linear-gradient(90deg,#a5121b,#e53935,#a5121b);background-size:200% 100%;color:#ffe9a8;text-align:center;padding:11px 14px;font-size:14.5px;font-weight:800;letter-spacing:.3px;animation:topslide 1.8s ease-in-out infinite,topglow 1.8s ease-in-out infinite}
 @keyframes topslide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes topglow{0%,100%{text-shadow:0 0 0 rgba(255,233,168,0)}50%{text-shadow:0 0 14px rgba(255,233,168,.95)}}
@@ -171,9 +190,9 @@ fbq('track','PageView');
 <div class="chips"><span class="chip">🚚 Miễn phí ship toàn quốc</span><span class="chip">📦 Kiểm tra hàng trước khi trả tiền</span><span class="chip">💵 COD toàn quốc</span><span class="chip">🏭 Hàng chính hãng Soka</span></div>
 <div class="heropoints"><p><b>Meso dưỡng ẩm sâu</b> — da mềm mịn, căng bóng, trang điểm không mốc; thoa sáng và tối, <b>không cần tiêm</b></p><p>Hỗ trợ da trông <b>sáng và đều màu hơn</b>, rạng rỡ đón Tết</p><p><b>Quà tặng Sủi Vitamin C + Đông Trùng Hạ Thảo</b> — hỗ trợ tăng sức đề kháng, giảm mệt mỏi mùa cuối năm</p><p>Mỗi sáng 1 viên sủi, mỗi tuýp dùng 20 ngày — <b>trong uống, ngoài thoa</b></p><p>Hàng chính hãng Soka — kiểm tra hàng trước khi thanh toán</p></div></div></div>
 <div class="stats">
-<div class="stat"><div class="n">288</div><div class="t">hộp Meso đã bán</div></div>
+<div class="stat"><div class="n" data-count="288">0</div><div class="t">hộp Meso đã bán</div></div>
 <div class="stat"><div class="n">TẶNG</div><div class="t">Sủi chỉ tặng, không bán</div></div>
-<div class="stat"><div class="n">119</div><div class="t">đánh giá trên web</div></div>
+<div class="stat"><div class="n" data-count="119">0</div><div class="t">đánh giá trên web</div></div>
 <div class="stat"><div class="n">4,8★</div><div class="t">điểm trung bình</div></div>
 </div>
 <section id="combo"><h2>Mua Meso — Sủi là quà tặng kèm</h2><p class="sub2">Giá ưu đãi dịp Tết — viên sủi CHỈ TẶNG kèm, không bán lẻ và không tính tiền. Chạm để chọn gói, form đặt hàng tự cập nhật theo gói bạn chọn.</p>
@@ -320,4 +339,23 @@ function closeOrder(){var c=document.querySelector('#oSlot .ordercard');if(c)doc
 document.querySelectorAll('form input,form textarea').forEach(function(i){i.addEventListener('focus',fireIC)});
 </script>
 <script>pick('cb449');</script>
+<script>
+(function(){
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('section,.combo,.vcard,.pcard,.rcard,.stat');
+ if(!reduced && 'IntersectionObserver' in window){
+   els.forEach(function(e){e.classList.add('rv')});
+   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+   els.forEach(function(e){io.observe(e)});
+ }
+ var nums=document.querySelectorAll('[data-count]');
+ function count(el){var end=+el.getAttribute('data-count'),t0=null;
+   function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+   requestAnimationFrame(step)}
+ if(reduced||!('IntersectionObserver' in window)){nums.forEach(function(e){e.textContent=e.getAttribute('data-count')})}
+ else{var io2=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){count(x.target);io2.unobserve(x.target)}})},{threshold:.4});
+   nums.forEach(function(e){io2.observe(e)})}
+})();
+</script>
+
 </body></html>
